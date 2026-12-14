@@ -8,24 +8,15 @@ if ( ! class_exists( 'WP_List_Table' ) ) {
 
 class Flamingo_Contacts_List_Table extends WP_List_Table {
 
-	public static function define_columns() {
-		$columns = array(
-			'cb' => '<input type="checkbox" />',
-			'email' => __( 'Email', 'flamingo' ),
-			'full_name' => __( 'Name', 'flamingo' ),
-			'tags' => __( 'Tags', 'flamingo' ),
-			'history' => __( 'History', 'flamingo' ),
-			'last_contacted' => __( 'Last contact', 'flamingo' ),
-		);
+	private static $instance;
 
-		$columns = apply_filters(
-			'manage_flamingo_contact_posts_columns', $columns
-		);
+	public static function get_instance() {
+		self::$instance ??= new self();
 
-		return $columns;
+		return self::$instance;
 	}
 
-	public function __construct() {
+	private function __construct() {
 		parent::__construct( array(
 			'singular' => 'post',
 			'plural' => 'posts',
@@ -82,17 +73,38 @@ class Flamingo_Contacts_List_Table extends WP_List_Table {
 	}
 
 	public function get_columns() {
-		return get_column_headers( get_current_screen() );
+		return array(
+			'cb' => '<input type="checkbox" />',
+			'email' => __( 'Email', 'flamingo' ),
+			'full_name' => __( 'Name', 'flamingo' ),
+			'tags' => __( 'Tags', 'flamingo' ),
+			'history' => __( 'History', 'flamingo' ),
+			'last_contacted' => __( 'Last contact', 'flamingo' ),
+		);
 	}
 
 	protected function get_sortable_columns() {
-		$columns = array(
-			'email' => array( 'email', false ),
-			'full_name' => array( 'name', false ),
-			'last_contacted' => array( 'last_contacted', true ),
+		return array(
+			'email' => array(
+				'email',
+				false,
+				__( 'Email', 'flamingo' ),
+				__( 'Table ordered by Email.', 'flamingo' ),
+				'asc',
+			),
+			'full_name' => array(
+				'name',
+				false,
+				__( 'Name', 'flamingo' ),
+				__( 'Table ordered by Name.', 'flamingo' ),
+			),
+			'last_contacted' => array(
+				'last_contacted',
+				true,
+				__( 'Last contact', 'flamingo' ),
+				__( 'Table ordered by Last contact.', 'flamingo' ),
+			),
 		);
-
-		return $columns;
 	}
 
 	protected function get_bulk_actions() {

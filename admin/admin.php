@@ -294,12 +294,8 @@ function flamingo_load_contact_admin() {
 				. '/admin/includes/class-contacts-list-table.php';
 		}
 
-		$current_screen = get_current_screen();
-
-		add_filter( 'manage_' . $current_screen->id . '_columns',
-			array( 'Flamingo_Contacts_List_Table', 'define_columns' ),
-			10, 0
-		);
+		// Construct a list table before get_column_headers() is called.
+		Flamingo_Contacts_List_Table::get_instance();
 
 		add_screen_option( 'per_page', array(
 			'default' => 20,
@@ -314,7 +310,7 @@ function flamingo_contact_admin_page() {
 		return;
 	}
 
-	$list_table = new Flamingo_Contacts_List_Table();
+	$list_table = Flamingo_Contacts_List_Table::get_instance();
 	$list_table->prepare_items();
 
 ?>
