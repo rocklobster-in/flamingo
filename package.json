@@ -21,6 +21,6 @@
 		"packages-update": "wp-scripts packages-update"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^34.1.0"
+		"@wordpress/scripts": "^34.2.0"
 	}
 }
