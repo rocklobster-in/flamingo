@@ -3,7 +3,10 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 function flamingo_current_action() {
-	if ( isset( $_REQUEST['delete_all'] ) or isset( $_REQUEST['delete_all2'] ) ) {
+	if (
+		isset( $_REQUEST['delete_all'] ) or
+		isset( $_REQUEST['delete_all2'] )
+	) {
 		return 'delete_all';
 	}
 
