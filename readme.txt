@@ -1,13 +1,13 @@
 === Flamingo ===
 Contributors: rocklobsterinc, takayukister, megumithemes, itpixelz
 Tags: bird, contact, mail, crm
-Requires at least: 6.7
-Tested up to: 7.1
-Stable tag: 2.6.3
-Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://contactform7.com/donate/
+Requires at least: 7.2
+Requires PHP: 8.3
+Tested up to: 7.1
+Stable tag: 2.6.3
 
 A trustworthy message storage plugin for Contact Form 7.
 
