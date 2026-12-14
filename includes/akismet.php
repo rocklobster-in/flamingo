@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 function flamingo_akismet_submit_spam( $comment ) {
 	return flamingo_akismet_submit( $comment, 'spam' );
 }

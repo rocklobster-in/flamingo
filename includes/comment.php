@@ -3,6 +3,8 @@
  * Module for WordPress comments handling
  */
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 add_action( 'wp_insert_comment', 'flamingo_insert_comment', 10, 1 );
 
 /**

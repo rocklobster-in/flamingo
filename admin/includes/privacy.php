@@ -5,6 +5,8 @@
  * @link https://developer.wordpress.org/plugins/privacy/adding-the-personal-data-eraser-to-your-plugin/
  */
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 
 add_filter( 'wp_privacy_personal_data_erasers',
 	'flamingo_privacy_register_personal_data_erasers',

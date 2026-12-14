@@ -1,9 +1,6 @@
 <?php
 
-// don't load directly
-if ( ! defined( 'ABSPATH' ) ) {
-	die( '-1' );
-}
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 if ( ! empty( $post->id() ) ) {
 	$nonce_action = 'flamingo-update-inbound_' . $post->id();

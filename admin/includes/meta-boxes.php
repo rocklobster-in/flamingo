@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 function flamingo_contact_submit_meta_box( $post ) {
 ?>
 <div class="submitbox" id="submitlink">

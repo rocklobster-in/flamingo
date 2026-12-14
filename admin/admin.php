@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 require_once FLAMINGO_PLUGIN_DIR . '/admin/includes/admin-functions.php';
 require_once FLAMINGO_PLUGIN_DIR . '/admin/includes/privacy.php';
 
