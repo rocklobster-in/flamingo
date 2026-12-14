@@ -1,8 +1,6 @@
-<?php
-
-return array(
+<?php return array(
 	'dependencies' => array(
-		'wp-i18n',
+		'wp-i18n'
 	),
-	'version' => FLAMINGO_VERSION,
+	'version' => FLAMINGO_VERSION
 );
