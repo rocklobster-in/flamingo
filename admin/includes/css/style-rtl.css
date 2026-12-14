@@ -1,4 +1,5 @@
-table.message-main-fields th, table.message-main-fields td {
+table.message-main-fields th,
+table.message-main-fields td {
 	text-align: right;
 }
 

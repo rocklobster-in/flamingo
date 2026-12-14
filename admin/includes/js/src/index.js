@@ -1,21 +1,20 @@
-import { __ } from '@wordpress/i18n';
+import { __ } from "@wordpress/i18n";
 
-document.addEventListener( 'DOMContentLoaded', event => {
-
-	document.querySelectorAll(
-		'.submitdelete'
-	).forEach( anchor => {
-		anchor.addEventListener( 'click', event => {
+document.addEventListener("DOMContentLoaded", (event) => {
+	document.querySelectorAll(".submitdelete").forEach((anchor) => {
+		anchor.addEventListener("click", (event) => {
 			const confirmed = window.confirm(
-				__( "You are about to delete this item.\n 'Cancel' to stop, 'OK' to delete.", 'flamingo' )
+				__(
+					"You are about to delete this item.\n 'Cancel' to stop, 'OK' to delete.",
+					"flamingo",
+				),
 			);
 
-			if ( confirmed ) {
+			if (confirmed) {
 				return true;
 			} else {
 				event.preventDefault();
 			}
-		} );
-	} );
-
-} );
+		});
+	});
+});
