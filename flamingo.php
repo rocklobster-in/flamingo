@@ -12,6 +12,8 @@
  * Requires PHP: 8.3
  */
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 define( 'FLAMINGO_VERSION', '2.7.0-dev' );
 
 define( 'FLAMINGO_PLUGIN', __FILE__ );

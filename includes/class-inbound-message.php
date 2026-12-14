@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 class Flamingo_Inbound_Message {
 
 	const post_type = 'flamingo_inbound';

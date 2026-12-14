@@ -3,6 +3,8 @@
  * Module for WordPress users handling
  */
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 
 add_action( 'profile_update', 'flamingo_user_profile_update', 10, 1 );
 add_action( 'user_register', 'flamingo_user_profile_update', 10, 1 );

@@ -1,5 +1,7 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 abstract class Flamingo_CSV {
 
 	public function get_file_name() {

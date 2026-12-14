@@ -5,6 +5,8 @@
  * @since 2.1
  */
 
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 
 add_action( 'admin_init', 'flamingo_schedule_activation', 10, 0 );
 
