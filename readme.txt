@@ -6,8 +6,8 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://contactform7.com/donate/
 Requires at least: 7.2
 Requires PHP: 8.3
-Tested up to: 7.1
-Stable tag: 2.6.3
+Tested up to: 7.2
+Stable tag: 2.6.4
 
 A trustworthy message storage plugin for Contact Form 7.
 
@@ -34,6 +34,12 @@ This plugin stores submission data collected through contact forms, which may in
 
 == Changelog ==
 
+= 2.7.0 =
+
+* Bumps PHP requirement to 8.3, WordPress requirement to 7.2, respectively.
+* Adds "Exit if accessed directly" logic to all PHP files.
+* Improves list tables in admin screens.
+
 = 2.6.4 =
 
 * Confirmed WordPress 7.1 compatibility.
@@ -58,10 +64,3 @@ This plugin stores submission data collected through contact forms, which may in
 * Bumps up the minimum required WordPress version to 6.7.
 * Fixes errors reported by PCP.
 * Performs a tune-up for the cron job scheduling.
-
-= 2.5 =
-
-* Bumps up the minimum required WordPress version to 6.4.
-* Uses `wp_json_encode()` instead of `json_encode()`.
-* Uses `get_views_links()`.
-* Uses null coalescing operators.
