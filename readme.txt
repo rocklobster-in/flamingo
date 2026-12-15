@@ -6,8 +6,8 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://contactform7.com/donate/
 Requires at least: 7.2
 Requires PHP: 8.3
-Tested up to: 7.1
-Stable tag: 2.6.3
+Tested up to: 7.2
+Stable tag: 2.6.4
 
 A trustworthy message storage plugin for Contact Form 7.
 
