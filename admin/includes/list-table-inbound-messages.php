@@ -11,23 +11,15 @@ class Flamingo_Inbound_Messages_List_Table extends WP_List_Table {
 	private $is_trash = false;
 	private $is_spam = false;
 
-	public static function define_columns() {
-		$columns = array(
-			'cb' => '<input type="checkbox" />',
-			'subject' => __( 'Subject', 'flamingo' ),
-			'from' => __( 'From', 'flamingo' ),
-			'channel' => __( 'Channel', 'flamingo' ),
-			'date' => __( 'Date', 'flamingo' ),
-		);
+	private static $instance;
 
-		$columns = apply_filters(
-			'manage_flamingo_inbound_posts_columns', $columns
-		);
+	public static function get_instance() {
+		self::$instance ??= new self();
 
-		return $columns;
+		return self::$instance;
 	}
 
-	public function __construct() {
+	private function __construct() {
 		parent::__construct( array(
 			'singular' => 'post',
 			'plural' => 'posts',
@@ -100,6 +92,40 @@ class Flamingo_Inbound_Messages_List_Table extends WP_List_Table {
 			'total_pages' => $total_pages,
 			'per_page' => $per_page,
 		) );
+	}
+
+	public function get_columns() {
+		return array(
+			'cb' => '<input type="checkbox" />',
+			'subject' => __( 'Subject', 'flamingo' ),
+			'from' => __( 'From', 'flamingo' ),
+			'channel' => __( 'Channel', 'flamingo' ),
+			'date' => __( 'Date', 'flamingo' ),
+		);
+	}
+
+	protected function get_sortable_columns() {
+		return array(
+			'subject' => array(
+				'subject',
+				false,
+				__( 'Subject', 'flamingo' ),
+				__( 'Table ordered by Subject.', 'flamingo' ),
+			),
+			'from' => array(
+				'from',
+				false,
+				__( 'Sender', 'flamingo' ),
+				__( 'Table ordered by Sender.', 'flamingo' ),
+			),
+			'date' => array(
+				'date',
+				true,
+				__( 'Date', 'flamingo' ),
+				__( 'Table ordered by Date.', 'flamingo' ),
+				'desc',
+			),
+		);
 	}
 
 	protected function get_views() {
@@ -178,20 +204,6 @@ class Flamingo_Inbound_Messages_List_Table extends WP_List_Table {
 		}
 
 		return $this->get_views_links( $link_data );
-	}
-
-	public function get_columns() {
-		return get_column_headers( get_current_screen() );
-	}
-
-	protected function get_sortable_columns() {
-		$columns = array(
-			'subject' => array( 'subject', false ),
-			'from' => array( 'from', false ),
-			'date' => array( 'date', true ),
-		);
-
-		return $columns;
 	}
 
 	protected function get_bulk_actions() {
