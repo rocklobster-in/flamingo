@@ -3,6 +3,8 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 require_once FLAMINGO_PLUGIN_DIR . '/admin/includes/admin-functions.php';
+require_once FLAMINGO_PLUGIN_DIR . '/admin/includes/list-table-contacts.php';
+require_once FLAMINGO_PLUGIN_DIR . '/admin/includes/list-table-inbound-messages.php';
 require_once FLAMINGO_PLUGIN_DIR . '/admin/includes/privacy.php';
 
 add_action( 'admin_menu', 'flamingo_admin_menu', 8, 0 );
@@ -289,11 +291,6 @@ function flamingo_load_contact_admin() {
 		);
 
 	} else {
-		if ( ! class_exists( 'Flamingo_Contacts_List_Table' ) ) {
-			require_once FLAMINGO_PLUGIN_DIR
-				. '/admin/includes/class-contacts-list-table.php';
-		}
-
 		// Construct a list table before get_column_headers() is called.
 		Flamingo_Contacts_List_Table::get_instance();
 
@@ -712,10 +709,6 @@ function flamingo_load_inbound_admin() {
 		}
 
 	} else {
-		if ( ! class_exists( 'Flamingo_Inbound_Messages_List_Table' ) ) {
-			require_once FLAMINGO_PLUGIN_DIR . '/admin/includes/class-inbound-messages-list-table.php';
-		}
-
 		// Construct a list table before get_column_headers() is called.
 		Flamingo_Inbound_Messages_List_Table::get_instance();
 
